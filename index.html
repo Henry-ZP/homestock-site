@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在庫管理・賞味期限・持ち物・冷蔵庫（マイストック）</title>
+  <meta name="description" content="家庭の日用品・食品の在庫と賞味期限を管理できるiPhoneアプリ「マイストック」。場所ごとの整理、買い物リスト、iCloud自動同期、バックアップに対応。会員登録は不要です。">
+  <style>
+:root {
+  --bg: #F7F5F0;
+  --paper: #FFFFFF;
+  --ink: #1C1B18;
+  --muted: #6B665E;
+  --line: #E7E1D8;
+  --accent: #B85D3B;
+  --accent-dark: #96482B;
+  --chip: #F5E8E2;
+  --shadow: 0 12px 36px rgba(28, 27, 24, 0.05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic", YuGothic, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+header.site { padding: 22px 0 0; }
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.brand:hover { color: inherit; }
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: var(--chip);
+  color: var(--accent-dark);
+}
+main { padding: 36px 0 64px; }
+h1 {
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+h1 span { display: inline-block; }
+h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  margin: 40px 0 12px;
+  padding-top: 8px;
+}
+h3 { font-size: 16px; line-height: 1.6; margin: 24px 0 8px; }
+p { margin: 0 0 16px; }
+.lede { font-size: 17px; color: var(--muted); margin-bottom: 28px; }
+.meta { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.card > h3:first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card + .card { margin-top: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+  margin: 24px 0 8px;
+}
+.grid .card + .card { margin-top: 0; }
+.pill {
+  display: inline-block;
+  background: var(--chip);
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.btn-primary { background: var(--accent); color: #FFFFFF; }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #FFFFFF; }
+.btn-ghost { background: var(--paper); color: var(--accent-dark); }
+.btn-ghost:hover { background: var(--chip); }
+ul, ol { padding-left: 1.4em; margin: 0 0 16px; }
+li { margin: 0 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+tr > :first-child { padding-left: 0; }
+tr > :last-child { padding-right: 0; }
+thead th { color: var(--muted); font-size: 13px; }
+tbody th { font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 0; }
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 48px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer.site .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent-dark); text-decoration: underline; }
+@media (max-width: 560px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  main { padding-top: 28px; }
+  .card { padding: 20px 18px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2.5" y="3" width="15" height="4.5" rx="1.5" fill="white"/>
+              <path d="M4 9h12v6.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 15.5V9Z" fill="white" opacity=".75"/>
+              <rect x="8" y="10.5" width="4" height="1.6" rx=".8" fill="#B85D3B"/>
+            </svg>
+          </span>
+          マイストック
+        </a>
+        <nav class="nav-links" aria-label="ページ">
+          <a href="index.html" aria-current="page">トップ</a>
+          <a href="support.html">サポート</a>
+          <a href="privacy.html">プライバシー</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+
+      <p class="pill">iPhoneアプリ（iOS 17.0以降）</p>
+      <h1><span>在庫管理・</span><span>賞味期限・</span><span>持ち物・</span><span>冷蔵庫</span></h1>
+      <p class="meta">ホーム画面での表示名：マイストック</p>
+      <p class="lede">家にある食品や日用品の「いくつあるか」「いつまでか」「どこにあるか」を、ひとつにまとめて管理できるアプリです。会員登録は不要で、すぐに使い始められます。</p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="support.html">サポート・よくある質問</a>
+        <a class="btn btn-ghost" href="privacy.html">プライバシーポリシー</a>
+      </div>
+
+      <h2>できること</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>在庫と賞味期限の管理</h3>
+          <p>食品や日用品の数量と、賞味期限・使用期限を登録できます。期限が近づいたら、通知でお知らせすることもできます。</p>
+        </div>
+        <div class="card">
+          <h3>場所ごとの整理</h3>
+          <p>冷蔵庫など、保管場所ごとにアイテムを整理できます。わが家に合わせて場所を追加することもできます。</p>
+        </div>
+        <div class="card">
+          <h3>買い物リスト</h3>
+          <p>残りが少なくなったものは、自動で「買うもの」に入ります。買ったあとは、そのまま在庫に反映できます。</p>
+        </div>
+        <div class="card">
+          <h3>iCloud自動同期</h3>
+          <p>データは端末と、ご自身の iCloud のプライベート領域に保存されます。オフラインでも使え、つながると自動で同期します。</p>
+        </div>
+        <div class="card">
+          <h3>いつでもバックアップ</h3>
+          <p>登録した内容を、写真も含めてファイルに保存できます。「ファイル」アプリや AirDrop で保管できます。</p>
+        </div>
+        <div class="card">
+          <h3>ホーム画面ウィジェット</h3>
+          <p>期限の近いものや買い足すものを、ホーム画面で確認できます（フルバージョン）。</p>
+        </div>
+      </div>
+
+      <h2>無料版とフルバージョン</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>無料版</h3>
+          <p>アイテムは30件まで、場所のカスタム作成は2か所まで登録できます。バックアップは保存のみに対応し、ウィジェットは利用できません。画面下部に広告が表示されます。</p>
+        </div>
+        <div class="card">
+          <h3>フルバージョン（Pro）</h3>
+          <p>登録数と場所の追加が無制限になり、バックアップからの復元とウィジェットも使えます。広告は表示されません。</p>
+          <ul>
+            <li>月額プラン：¥380／月（7日間無料トライアル付き・自動更新）</li>
+            <li>買い切りプラン：¥2,980（1回限りの購入）</li>
+          </ul>
+        </div>
+      </div>
+      <p>月額プランは、7日間の無料トライアル終了後、更新日の24時間以上前までにキャンセルしない限り、1か月ごとに自動更新されます。くわしい違いは<a href="support.html#plans">よくある質問</a>、解約方法は<a href="support.html#cancel">解約のご案内</a>をご覧ください。</p>
+      <p><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener noreferrer">利用規約（Apple 標準 EULA）</a>と<a href="privacy.html">プライバシーポリシー</a>もあわせてご確認ください。</p>
+
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div>© 2026 VictorZ</div>
+      <div>
+        <a href="index.html">トップ</a>
+        &nbsp;·&nbsp;
+        <a href="support.html">サポート</a>
+        &nbsp;·&nbsp;
+        <a href="privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

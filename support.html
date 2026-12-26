@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サポート・よくある質問｜在庫管理・賞味期限・持ち物・冷蔵庫（マイストック）</title>
+  <meta name="description" content="在庫管理・賞味期限・持ち物・冷蔵庫（マイストック）のサポートとよくある質問。プランの違い、iCloud同期、バックアップ、解約、購入の復元、通知について。">
+  <style>
+:root {
+  --bg: #F7F5F0;
+  --paper: #FFFFFF;
+  --ink: #1C1B18;
+  --muted: #6B665E;
+  --line: #E7E1D8;
+  --accent: #B85D3B;
+  --accent-dark: #96482B;
+  --chip: #F5E8E2;
+  --shadow: 0 12px 36px rgba(28, 27, 24, 0.05);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic", YuGothic, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(760px, calc(100% - 40px)); margin: 0 auto; }
+header.site { padding: 22px 0 0; }
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.brand:hover { color: inherit; }
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  background: var(--chip);
+  color: var(--accent-dark);
+}
+main { padding: 36px 0 64px; }
+h1 {
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+h1 span { display: inline-block; }
+h2 {
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  margin: 40px 0 12px;
+  padding-top: 8px;
+}
+h3 { font-size: 16px; line-height: 1.6; margin: 24px 0 8px; }
+p { margin: 0 0 16px; }
+.lede { font-size: 17px; color: var(--muted); margin-bottom: 28px; }
+.meta { color: var(--muted); font-size: 13px; margin-bottom: 28px; }
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.card > h3:first-child { margin-top: 0; }
+.card > :last-child { margin-bottom: 0; }
+.card + .card { margin-top: 14px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+  margin: 24px 0 8px;
+}
+.grid .card + .card { margin-top: 0; }
+.pill {
+  display: inline-block;
+  background: var(--chip);
+  color: var(--accent-dark);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+.btn-primary { background: var(--accent); color: #FFFFFF; }
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #FFFFFF; }
+.btn-ghost { background: var(--paper); color: var(--accent-dark); }
+.btn-ghost:hover { background: var(--chip); }
+ul, ol { padding-left: 1.4em; margin: 0 0 16px; }
+li { margin: 0 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+tr > :first-child { padding-left: 0; }
+tr > :last-child { padding-right: 0; }
+thead th { color: var(--muted); font-size: 13px; }
+tbody th { font-weight: 600; }
+tbody tr:last-child > * { border-bottom: 0; }
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 48px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer.site .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent-dark); text-decoration: underline; }
+@media (max-width: 560px) {
+  .nav { align-items: flex-start; flex-direction: column; }
+  main { padding-top: 28px; }
+  .card { padding: 20px 18px; }
+}
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="2.5" y="3" width="15" height="4.5" rx="1.5" fill="white"/>
+              <path d="M4 9h12v6.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 4 15.5V9Z" fill="white" opacity=".75"/>
+              <rect x="8" y="10.5" width="4" height="1.6" rx=".8" fill="#B85D3B"/>
+            </svg>
+          </span>
+          マイストック
+        </a>
+        <nav class="nav-links" aria-label="ページ">
+          <a href="index.html">トップ</a>
+          <a href="support.html" aria-current="page">サポート</a>
+          <a href="privacy.html">プライバシー</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+
+      <p class="pill">在庫管理・賞味期限・持ち物・冷蔵庫</p>
+      <h1>サポート</h1>
+      <p class="lede">「マイストック」の使い方や、うまくいかないときの確認方法をまとめました。</p>
+
+      <h2>よくある質問</h2>
+
+      <div class="card" id="plans">
+        <h3>無料版とフルバージョンの違いは何ですか？</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">機能</th><th scope="col">無料版</th><th scope="col">フルバージョン（Pro）</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">アイテム登録</th><td>30件まで</td><td>無制限</td></tr>
+            <tr><th scope="row">場所のカスタム作成</th><td>2か所まで</td><td>無制限</td></tr>
+            <tr><th scope="row">バックアップ</th><td>保存のみ</td><td>保存と復元</td></tr>
+            <tr><th scope="row">ホーム画面ウィジェット</th><td>なし</td><td>あり</td></tr>
+            <tr><th scope="row">広告</th><td>あり</td><td>なし</td></tr>
+          </tbody>
+        </table>
+        <p>フルバージョンは、月額プラン（¥380／月・7日間無料トライアル付き）と、買い切りプラン（¥2,980・1回限りの購入）から選べます。</p>
+      </div>
+
+      <div class="card" id="icloud">
+        <h3>iCloud 同期を使うには、何が必要ですか？</h3>
+        <p>同期したいすべての端末で、次の2点をご確認ください。</p>
+        <ul>
+          <li>同じ Apple ID でサインインしていること</li>
+          <li>iOS の「設定」→ 画面上部のご自身の名前 →「iCloud」で、iCloud Drive と本アプリの同期がオンになっていること</li>
+        </ul>
+        <p>データは、ご自身の iCloud のプライベート領域を通じて自動で同期されます。オフラインのときも登録や編集ができ、通信が復帰すると自動で同期されます。</p>
+      </div>
+
+      <div class="card" id="backup">
+        <h3>データのバックアップを保存するには？</h3>
+        <ol>
+          <li>アプリ内の「設定」を開きます。</li>
+          <li>「データのバックアップ」の「バックアップを保存する」をタップします。</li>
+          <li>保存先を選びます。</li>
+        </ol>
+        <p>登録した内容が、写真も含めてファイルに保存されます。保存したファイルは、「ファイル」アプリや AirDrop で保管できます。無料版でもご利用いただけます。</p>
+      </div>
+
+      <div class="card" id="restore-data">
+        <h3>バックアップから復元するには？</h3>
+        <p>復元はフルバージョンの機能です。</p>
+        <ol>
+          <li>アプリ内の「設定」→「データのバックアップ」を開きます。</li>
+          <li>「バックアップから復元する」をタップし、保存済みのファイルを選びます。</li>
+          <li>次のどちらかの復元方法を選び、「復元する」をタップします。</li>
+        </ol>
+        <ul>
+          <li><strong>追加する：</strong>今のデータを残したまま、バックアップの内容を追加します。</li>
+          <li><strong>置き換える：</strong>今のデータを、バックアップの内容にすべて置き換えます。バックアップにないアイテムは、この端末と iCloud から削除されます。</li>
+        </ul>
+      </div>
+
+      <div class="card" id="cancel">
+        <h3>月額プランを解約するには？</h3>
+        <p>次のどちらかの方法で、更新日の24時間以上前までに解約してください。</p>
+        <ul>
+          <li>アプリ内の「設定」→「サブスクリプションを管理」</li>
+          <li>iOS の「設定」→ 画面上部のご自身の名前 →「サブスクリプション」</li>
+        </ul>
+        <p>月額プラン（¥380／月）は、7日間の無料トライアル終了後、解約するまで1か月ごとに自動更新されます。無料トライアルだけで終了する場合も、トライアル終了の24時間以上前までに解約してください。アプリを削除しただけでは解約されません。</p>
+        <p>買い切りプラン（¥2,980）は1回限りのお支払いで、自動更新はありません。解約の手続きも不要です。</p>
+      </div>
+
+      <div class="card" id="restore-purchase">
+        <h3>機種変更したあと、購入を引き継ぐには？</h3>
+        <ol>
+          <li>新しい端末で、購入時と同じ Apple ID にサインインします。</li>
+          <li>アプリ内の「設定」→「フルバージョンを見る」を開きます。</li>
+          <li>プランの案内画面にある「購入を復元」をタップします。</li>
+        </ol>
+        <p>買い切りプランと、契約期間中の月額プランを引き継げます。追加料金はかかりません。</p>
+        <p>「購入を復元」は、フルバージョンの購入状態を引き継ぐ操作です。登録したデータの引き継ぎについては、<a href="#icloud">iCloud 同期</a>または<a href="#backup">バックアップ</a>の項目をご覧ください。</p>
+      </div>
+
+      <div class="card" id="reminder">
+        <h3>賞味期限リマインダーの通知が届きません</h3>
+        <p>次の設定をご確認ください。</p>
+        <ul>
+          <li>アプリ内の「設定」→「賞味期限リマインダー」で、「リマインダーを使う」がオンになっているか。通知する日数と時刻もここで変更できます。</li>
+          <li>iOS の「設定」→「通知」→「マイストック」で、通知が許可されているか。</li>
+          <li>対象のアイテムに期限が登録され、アイテムごとの「期限が近づいたら通知する」がオンになっているか。</li>
+        </ul>
+      </div>
+
+      <h2 id="contact">お問い合わせ</h2>
+      <p>解決しない場合や、ご意見・ご要望がある場合は、次のメールアドレスまでご連絡ください。</p>
+      <div class="card">
+        <p>運営者：VictorZ<br>メール：<a href="mailto:zpkby1314@gmail.com">zpkby1314@gmail.com</a></p>
+        <p>次の情報を添えていただくと、状況の確認がスムーズです。</p>
+        <ul>
+          <li>お使いの機種（例：iPhone 15）</li>
+          <li>iOS のバージョン</li>
+          <li>アプリのバージョン（「設定」→「このアプリについて」で確認できます）</li>
+          <li>再現手順や、そのときの状況</li>
+        </ul>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-ghost" href="privacy.html">プライバシーポリシーを見る</a>
+      </div>
+
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div>© 2026 VictorZ</div>
+      <div>
+        <a href="index.html">トップ</a>
+        &nbsp;·&nbsp;
+        <a href="support.html">サポート</a>
+        &nbsp;·&nbsp;
+        <a href="privacy.html">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
